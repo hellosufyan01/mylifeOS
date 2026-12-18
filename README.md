@@ -1,8 +1,14 @@
 # MyLife OS — Phase 2
 
+MyLife OS is a personal, locally running life-management dashboard built with Flask, SQLite and Flask-SQLAlchemy. It brings daily habits, tasks and spending into a responsive dark interface.
+
 A private local Flask dashboard for daily priorities, habits and quick expenses. Phase 2 stores them in `database.db`, a SQLite database kept on your computer.
 
 ## Run it on Windows
+
+For the simplest start, double-click **Start MyLife OS.cmd**. It creates a virtual environment if needed, installs missing dependencies and opens the dashboard in your browser. Keep the terminal window open while using the app. Press Ctrl+C there to stop it.
+
+### Manual setup
 
 1. Open this folder in VS Code.
 2. In the integrated PowerShell terminal, create and activate a virtual environment:
