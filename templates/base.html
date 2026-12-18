@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>{% block title %}MyLife OS{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">M</span><span>MyLife <em>OS</em></span></a>
+      <nav aria-label="Primary navigation">
+        <a class="active" href="/">⌂ <span>Dashboard</span></a>
+        <a href="#habits">◌ <span>Habits</span></a>
+        <a href="#tasks">✓ <span>Tasks</span></a>
+        <a href="#expenses">₹ <span>Finances</span></a>
+        <a class="muted" href="#">◫ <span>Goals <small>Soon</small></span></a>
+        <a class="muted" href="#">◒ <span>Analytics <small>Soon</small></span></a>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Local & private</div>
+    </aside>
+    <main>
+      <header class="topbar"><button class="menu-button" aria-label="Open menu" onclick="document.body.classList.toggle('nav-open')">☰</button><div><p class="eyebrow">{{ today.strftime('%A, %d %B') }}</p><h1>Good day, Shaik.</h1></div><div class="topbar-note"><span>✦</span> Build a life you enjoy</div></header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
